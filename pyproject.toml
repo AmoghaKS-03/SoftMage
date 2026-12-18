@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools==75.8.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "softmage"
+version = "0.1.0"
+description = "Local-first setup and diagnostics for the SoftMage OpenCode framework"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[project.scripts]
+softmage = "softmage.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+softmage = ["templates/*.jsonc", "templates/project/*.md", "templates/project/*.json", "templates/project/playbooks/*/*.md"]

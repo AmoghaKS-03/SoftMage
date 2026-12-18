@@ -1,0 +1,37 @@
+{
+  "format_version": 1,
+  "opencode": {
+    "version": "2.6.0",
+    "repository": "https://github.com/anomalyco/opencode",
+    "commit": "9399e28ed575268f8fedd04d790b7c32c0352b54",
+    "compatibility": "candidate; Ubuntu 24.04 runtime validation pending"
+  },
+  "build_dependencies": [
+    {
+      "name": "setuptools",
+      "version": "75.8.0",
+      "license": "MIT",
+      "role": "Python package build backend only"
+    }
+  ],
+  "integrations": [
+    {
+      "name": "superpowers",
+      "repository": "https://github.com/obra/superpowers",
+      "version": "7.1.0",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "installation_method": "OpenCode V2 Git plugin pinned to commit",
+      "license": "MIT",
+      "compatibility": "OpenCode V2 minimum 2.0.4 per upstream; runtime validation pending"
+    },
+    {
+      "name": "ponytail",
+      "repository": "https://github.com/DietrichGebert/ponytail",
+      "version": "5.4.0",
+      "commit": "4b36f09c2754e7663f93afe1ee8b79b684e59356",
+      "installation_method": "OpenCode V2 Git plugin pinned to commit",
+      "license": "MIT",
+      "compatibility": "OpenCode V2 documented; runtime validation pending"
+    }
+  ]
+}
