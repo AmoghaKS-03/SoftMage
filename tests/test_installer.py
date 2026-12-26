@@ -56,6 +56,15 @@ class InitProjectTests(unittest.TestCase):
 
             self.assertTrue((root / "opencode.jsonc").is_file())
             self.assertTrue((root / "AGENTS.md").is_file())
+            for relative in (
+                ".opencode/skills/systematic-debugging/SKILL.md",
+                ".opencode/skills/test-driven-development/SKILL.md",
+                ".opencode/skills/verification-before-completion/SKILL.md",
+                "licenses/SUPERPOWERS-MIT-LICENSE.txt",
+                "licenses/PONYTAIL-MIT-LICENSE.txt",
+                "THIRD_PARTY_NOTICES.md",
+            ):
+                self.assertTrue((root / relative).is_file(), relative)
             self.assertEqual(validate_project(root), [])
 
     def test_install_backs_up_and_preserves_existing_config_values(self):
@@ -74,6 +83,26 @@ class InitProjectTests(unittest.TestCase):
             self.assertEqual(len(backups), 1)
             self.assertEqual(backups[0].read_text(encoding="utf-8"), original)
             self.assertIn(backups[0].relative_to(root).as_posix(), created)
+
+    def test_install_applies_default_agent_and_disables_builtin_agents(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            config = root / "opencode.jsonc"
+            config.write_text('{"model":"keep"}\n', encoding="utf-8")
+
+            install_project(root, approved=True)
+
+            installed = json.loads(config.read_text(encoding="utf-8"))
+            self.assertEqual(installed["default_agent"], "build")
+            self.assertEqual(
+                installed["agents"],
+                {
+                    "plan": {"disabled": True},
+                    "explore": {"disabled": True},
+                    "general": {"disabled": True},
+                },
+            )
+            self.assertEqual(installed["model"], "keep")
 
     def test_install_merges_jsonc_comments_and_trailing_commas(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -104,6 +133,59 @@ class InitProjectTests(unittest.TestCase):
             self.assertFalse((root / ".softmage/state.md").exists())
             self.assertFalse((root / ".softmage/managed.json").exists())
             self.assertTrue((root / ".softmage/backups").is_dir())
+
+    def test_uninstall_removes_an_unchanged_config_created_by_softmage(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            install_project(root)
+
+            uninstall_project(root, approved=True)
+
+            self.assertFalse((root / "opencode.jsonc").exists())
+
+    def test_uninstall_preserves_a_user_modified_installed_skill(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            install_project(root)
+            skill = root / ".opencode/skills/systematic-debugging/SKILL.md"
+            skill.write_text(skill.read_text() + "\nuser edit\n", encoding="utf-8")
+
+            uninstall_project(root, approved=True)
+
+            self.assertTrue(skill.is_file())
+            self.assertIn("user edit", skill.read_text(encoding="utf-8"))
+
+    def test_uninstall_restores_managed_config_defaults_for_existing_config(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            config_path = root / "opencode.jsonc"
+            original = {
+                "model": "user/model",
+                "default_agent": "plan",
+                "agents": {"plan": {"disabled": False, "temperature": 0.2}},
+            }
+            config_path.write_text(json.dumps(original), encoding="utf-8")
+            install_project(root, approved=True)
+
+            uninstall_project(root, approved=True)
+
+            remaining = json.loads(config_path.read_text(encoding="utf-8"))
+            self.assertEqual(remaining, original)
+
+    def test_uninstall_preserves_user_config_edits_to_a_created_config(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            config_path = root / "opencode.jsonc"
+            install_project(root)
+            config = json.loads(config_path.read_text(encoding="utf-8"))
+            config["model"] = "user/model"
+            config_path.write_text(json.dumps(config), encoding="utf-8")
+
+            uninstall_project(root, approved=True)
+
+            self.assertEqual(json.loads(config_path.read_text(encoding="utf-8")), {
+                "model": "user/model",
+            })
 
     def test_uninstall_ignores_manifest_paths_outside_project(self):
         with tempfile.TemporaryDirectory() as directory:

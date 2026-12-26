@@ -1,0 +1,46 @@
+flowchart TD
+    %% SoftMage Architecture - v0.1 Alpha
+
+    subgraph User["👤 User / Developer"]
+        U[Request: "softmage run --image <digest> '<task>'"]
+    end
+
+    subgraph CLI["🐍 SoftMage CLI (Python 3.12)"]
+        R[Runtime Verification: detect_runtime()]:::verify
+        S[Sanitized Staging: prepare_workspace()]:::stage
+        M[Container Launch: SandboxManager]:::launch
+        C[Workspace Sync: _sync_workspace()]:::sync
+    end
+
+    subgraph Container["📦 Docker Container (Isolated)"]
+        O[OpenCode v2.6.0 Agent]:::agent
+        W[/workspace - sanitized project copy]:::workspace
+        N[network: none]:::network
+        L[limits: CPU, memory, PIDs]:::limits
+    end
+
+    subgraph Host["🖥️ Host Project"]
+        H[Host project files]:::host
+        X[opencode.jsonc - security policies]:::policy
+    end
+
+    U -->|1. Verify Docker| R
+    R -->|2. Stage workspace| S
+    S -->|3. Launch agent| M
+    M -->|4. Execute in container| O
+    O -->|5. Read/Write| W
+    W -->|6. Sync changes| C
+    C -->|7. Write back| H
+
+    X -.->|security policies| O
+
+    classDef verify fill:#0a0f2a,stroke:#00f3ff,stroke-width:2px,color:#fff
+    classDef stage fill:#0a0f2a,stroke:#a855f7,stroke-width:2px,color:#fff
+    classDef launch fill:#0a0f2a,stroke:#00f3ff,stroke-width:2px,color:#fff
+    classDef sync fill:#0a0f2a,stroke:#a855f7,stroke-width:2px,color:#fff
+    classDef agent fill:#0a0f2a,stroke:#00f3ff,stroke-width:2px,color:#00f3ff
+    classDef workspace fill:#0a0f2a,stroke:#a855f7,stroke-width:2px,color:#fff
+    classDef network fill:#0a0f2a,stroke:#64748b,stroke-width:1px,color:#94a3b8
+    classDef limits fill:#0a0f2a,stroke:#64748b,stroke-width:1px,color:#94a3b8
+    classDef host fill:#0a0f2a,stroke:#a855f7,stroke-width:1px,color:#94a3b8
+    classDef policy fill:#0a0f2a,stroke:#ef4444,stroke-width:1px,color:#fecaca

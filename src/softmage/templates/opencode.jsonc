@@ -1,74 +1,385 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "plugins": [
-    "github:obra/superpowers#522986dabe61efd8bee711a6ffe30df679cf6195",
-    "github:DietrichGebert/ponytail#4b36f09c2754e7663f93afe1ee8b79b684e59356"
-  ],
+  "plugins": [],
   "permissions": [
-    { "action": "shell", "resource": "*", "effect": "ask" },
-    { "action": "shell", "resource": "sudo *", "effect": "deny" },
-    { "action": "shell", "resource": "git push *", "effect": "ask" },
-    { "action": "shell", "resource": "rm *", "effect": "deny" },
-    { "action": "shell", "resource": "rmdir *", "effect": "deny" },
-    { "action": "shell", "resource": "git status *", "effect": "allow" },
-    { "action": "shell", "resource": "git diff *", "effect": "allow" },
-    { "action": "shell", "resource": "git log *", "effect": "allow" },
-    { "action": "subagent", "resource": "*", "effect": "deny" },
-    { "action": "skill", "resource": "dispatching-parallel-agents", "effect": "deny" },
-    { "action": "skill", "resource": "subagent-driven-development", "effect": "deny" },
-    { "action": "skill", "resource": "ponytail-task-to-pr", "effect": "deny" },
-    { "action": "read", "resource": "*.env", "effect": "deny" },
-    { "action": "read", "resource": "*.env.*", "effect": "deny" },
-    { "action": "read", "resource": "*.pem", "effect": "deny" },
-    { "action": "read", "resource": "*.key", "effect": "deny" },
-    { "action": "read", "resource": ".ssh/*", "effect": "deny" },
-    { "action": "read", "resource": ".aws/*", "effect": "deny" },
-    { "action": "read", "resource": "credentials/*", "effect": "deny" },
-    { "action": "read", "resource": "secrets/*", "effect": "deny" },
-    { "action": "edit", "resource": "*.env", "effect": "deny" },
-    { "action": "edit", "resource": "*.env.*", "effect": "deny" },
-    { "action": "edit", "resource": "*.pem", "effect": "deny" },
-    { "action": "edit", "resource": "*.key", "effect": "deny" },
-    { "action": "edit", "resource": ".ssh/*", "effect": "deny" },
-    { "action": "edit", "resource": ".aws/*", "effect": "deny" },
-    { "action": "edit", "resource": "credentials/*", "effect": "deny" },
-    { "action": "edit", "resource": "secrets/*", "effect": "deny" },
-    { "action": "glob", "resource": "*.env*", "effect": "deny" },
-    { "action": "glob", "resource": "*.pem", "effect": "deny" },
-    { "action": "glob", "resource": "*.key", "effect": "deny" },
-    { "action": "glob", "resource": ".ssh/*", "effect": "deny" },
-    { "action": "glob", "resource": ".aws/*", "effect": "deny" },
-    { "action": "glob", "resource": "credentials/*", "effect": "deny" },
-    { "action": "glob", "resource": "secrets/*", "effect": "deny" },
-    { "action": "external_directory", "resource": "*", "effect": "ask" }
+    {
+      "action": "shell",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "sudo *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git push *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "rm *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "rmdir *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git status *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git diff *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git log *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "python --version",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "python3 --version",
+      "effect": "allow"
+    },
+    {
+      "action": "subagent",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "grep",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "glob",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": ".",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*.env",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*.env.*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*.pem",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*.key",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": ".ssh/*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": ".aws/*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "credentials/*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "secrets/*",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "*.env",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "*.env.*",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "*.pem",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "*.key",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": ".ssh/*",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": ".aws/*",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "credentials/*",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "secrets/*",
+      "effect": "deny"
+    },
+    {
+      "action": "glob",
+      "resource": "*.env*",
+      "effect": "deny"
+    },
+    {
+      "action": "glob",
+      "resource": "*.pem",
+      "effect": "deny"
+    },
+    {
+      "action": "glob",
+      "resource": "*.key",
+      "effect": "deny"
+    },
+    {
+      "action": "glob",
+      "resource": ".ssh/*",
+      "effect": "deny"
+    },
+    {
+      "action": "glob",
+      "resource": ".aws/*",
+      "effect": "deny"
+    },
+    {
+      "action": "glob",
+      "resource": "credentials/*",
+      "effect": "deny"
+    },
+    {
+      "action": "glob",
+      "resource": "secrets/*",
+      "effect": "deny"
+    },
+    {
+      "action": "external_directory",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "execute",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "skill",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "skill",
+      "resource": "systematic-debugging",
+      "effect": "allow"
+    },
+    {
+      "action": "skill",
+      "resource": "test-driven-development",
+      "effect": "allow"
+    },
+    {
+      "action": "skill",
+      "resource": "verification-before-completion",
+      "effect": "allow"
+    }
   ],
   "policies": [
-    { "action": "tool.use", "resource": "subagent:*", "effect": "deny" },
-    { "action": "tool.use", "resource": "shell:sudo *", "effect": "deny" },
-    { "action": "tool.use", "resource": "shell:rm *", "effect": "deny" },
-    { "action": "tool.use", "resource": "shell:rmdir *", "effect": "deny" },
-    { "action": "tool.use", "resource": "read:*.env", "effect": "deny" },
-    { "action": "tool.use", "resource": "read:*.env.*", "effect": "deny" },
-    { "action": "tool.use", "resource": "read:*.pem", "effect": "deny" },
-    { "action": "tool.use", "resource": "read:*.key", "effect": "deny" },
-    { "action": "tool.use", "resource": "read:.ssh/*", "effect": "deny" },
-    { "action": "tool.use", "resource": "read:.aws/*", "effect": "deny" },
-    { "action": "tool.use", "resource": "read:credentials/*", "effect": "deny" },
-    { "action": "tool.use", "resource": "read:secrets/*", "effect": "deny" },
-    { "action": "tool.use", "resource": "edit:*.env", "effect": "deny" },
-    { "action": "tool.use", "resource": "edit:*.env.*", "effect": "deny" },
-    { "action": "tool.use", "resource": "edit:*.pem", "effect": "deny" },
-    { "action": "tool.use", "resource": "edit:*.key", "effect": "deny" },
-    { "action": "tool.use", "resource": "edit:.ssh/*", "effect": "deny" },
-    { "action": "tool.use", "resource": "edit:.aws/*", "effect": "deny" },
-    { "action": "tool.use", "resource": "edit:credentials/*", "effect": "deny" },
-    { "action": "tool.use", "resource": "edit:secrets/*", "effect": "deny" },
-    { "action": "tool.use", "resource": "glob:*.env*", "effect": "deny" },
-    { "action": "tool.use", "resource": "glob:*.pem", "effect": "deny" },
-    { "action": "tool.use", "resource": "glob:*.key", "effect": "deny" },
-    { "action": "tool.use", "resource": "glob:.ssh/*", "effect": "deny" },
-    { "action": "tool.use", "resource": "glob:.aws/*", "effect": "deny" },
-    { "action": "tool.use", "resource": "glob:credentials/*", "effect": "deny" },
-    { "action": "tool.use", "resource": "glob:secrets/*", "effect": "deny" }
-  ]
+    {
+      "action": "tool.use",
+      "resource": "subagent:*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "grep:*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "glob:*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:.",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:sudo *",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:rm *",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "shell:rmdir *",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:*.env",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:*.env.*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:*.pem",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:*.key",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:.ssh/*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:.aws/*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:credentials/*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "read:secrets/*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "edit:*.env",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "edit:*.env.*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "edit:*.pem",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "edit:*.key",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "edit:.ssh/*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "edit:.aws/*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "edit:credentials/*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "edit:secrets/*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "glob:*.env*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "glob:*.pem",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "glob:*.key",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "glob:.ssh/*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "glob:.aws/*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "glob:credentials/*",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "glob:secrets/*",
+      "effect": "deny"
+    }
+  ],
+  "default_agent": "build",
+  "agents": {
+    "plan": {
+      "disabled": true
+    },
+    "explore": {
+      "disabled": true
+    },
+    "general": {
+      "disabled": true
+    }
+  }
 }

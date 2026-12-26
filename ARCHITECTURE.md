@@ -16,7 +16,7 @@ Provide a lightweight, local-first engineering framework for one OpenCode V2 age
 | Native skills | On-demand specialist guidance | Load the complete Superpowers library automatically |
 | `playbooks/` | Two project-specific workflows: bug fix and security review | Duplicate Ponytail's general simplicity rules |
 | `softmage.lock.json` | Exact OpenCode and integration versions, commits, license and compatibility metadata | Float to latest |
-| Python CLI | `init`, installation, diagnostics, validation, status, benchmark orchestration, safe uninstall | Route tasks, classify prompts, select skills, or reason for the agent |
+| Python CLI | `init`, installation, diagnostics, validation, status, benchmark orchestration, safe uninstall, and fail-closed container launch | Route tasks, classify prompts, select skills, or reason for the agent |
 | `.softmage/state.md` | Compact verified continuation state | Store secrets or transcript dumps |
 | OpenCode plugin(s) | Use upstream features only where needed | Implement a custom TypeScript plugin absent a proven capability gap |
 
@@ -44,6 +44,24 @@ softmage CLI ── checks/configures installation and reports health
 ## Security boundary
 
 OpenCode permissions and policies gate tools, not arbitrary process behavior. A project-level config is not a trusted administrator boundary; higher-precedence configuration can change effective policy. Shell and plugins inherit host-user authority. A container/OS sandbox is therefore required for adversarial security testing and recommended for untrusted repositories.
+
+### Container-first execution (Phase 1.5)
+
+`softmage sandbox` runs an explicit command in a disposable container from a
+digest-pinned, already-local image. It stages a copy of the project, excludes
+known credential paths and symlinks, rejects inline credentials in
+`opencode.json`/`opencode.jsonc`, and mounts only that copy. The container uses
+a non-root user, read-only root, dropped capabilities, no-new-privileges,
+resource limits, and no network by default. There is no host execution
+fallback, host OpenCode auth mount, Docker socket mount, or provider environment
+forwarding.
+
+This adapter is implemented but has not been integration-tested against a
+working engine in the current WSL2 environment. Container use does not make
+OpenCode hosted-provider credentials safe to pass through to project code;
+credential brokering remains out of scope. See
+[`docs/CONTAINER_SANDBOX.md`](docs/CONTAINER_SANDBOX.md) for its threat model,
+runtime prerequisites, and canary status.
 
 ## Target structure
 

@@ -14,24 +14,30 @@
       "role": "Python package build backend only"
     }
   ],
-  "integrations": [
+  "integrations": [],
+  "skill_sources": [
     {
       "name": "superpowers",
       "repository": "https://github.com/obra/superpowers",
       "version": "7.1.0",
       "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
-      "installation_method": "OpenCode V2 Git plugin pinned to commit",
       "license": "MIT",
-      "compatibility": "OpenCode V2 minimum 2.0.4 per upstream; runtime validation pending"
-    },
+      "installation_method": "Vendored selected OpenCode native skills",
+      "included_skills": [
+        "systematic-debugging",
+        "test-driven-development",
+        "verification-before-completion"
+      ]
+    }
+  ],
+  "guidance_sources": [
     {
       "name": "ponytail",
       "repository": "https://github.com/DietrichGebert/ponytail",
       "version": "5.4.0",
       "commit": "4b36f09c2754e7663f93afe1ee8b79b684e59356",
-      "installation_method": "OpenCode V2 Git plugin pinned to commit",
       "license": "MIT",
-      "compatibility": "OpenCode V2 documented; runtime validation pending"
+      "usage": "Engineering principles adapted into project guidance; plugin not installed"
     }
   ]
 }

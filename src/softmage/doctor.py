@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 from softmage import __version__
+from softmage.sandbox import SandboxUnavailableError, detect_runtime
 from softmage.validator import validate_project
 
 
@@ -56,6 +57,16 @@ def doctor_report(root: Path) -> dict:
         "PASS" if opencode_ok else "FAIL",
         f"{opencode_version or 'OpenCode not found'} (requires OpenCode v2.6.0)",
     )
+    try:
+        runtime = detect_runtime()
+    except SandboxUnavailableError as error:
+        add("sandbox_runtime", "NOT CONFIGURED", str(error))
+    else:
+        add(
+            "sandbox_runtime",
+            "PASS",
+            f"{runtime.name} container engine available",
+        )
 
     issues = validate_project(root)
     add(

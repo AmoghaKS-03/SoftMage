@@ -19,4 +19,11 @@ package-dir = {"" = "src"}
 where = ["src"]
 
 [tool.setuptools.package-data]
-softmage = ["templates/*.jsonc", "templates/project/*.md", "templates/project/*.json", "templates/project/playbooks/*/*.md"]
+softmage = [
+    "templates/*.jsonc",
+    "templates/project/*.md",
+    "templates/project/*.json",
+    "templates/project/licenses/*.txt",
+    "templates/project/playbooks/*/*.md",
+    "templates/skills/**/*.md",
+]
